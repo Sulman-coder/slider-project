@@ -26,22 +26,32 @@ document.addEventListener("DOMContentLoaded", () => {
       const img = document.createElement("img");
       img.src = src;
       mainDisplay.insertBefore(img, caption);
-    // } else if(type === "video"){
-    //   const video = document.createElement("video");
-    //   video.src = src;
-    //   video.controls = true;
-    //   video.autoplay = true;
-    //   mainDisplay.insertBefore(video, caption);
-    } else if(type === "video"){
+ 
+    } // JS mein video load karne ka logic
+// Purana media remove karo
+mainDisplay.querySelectorAll("img, video, iframe").forEach(el => el.remove());
+
+if(type === "image"){
+  const img = document.createElement("img");
+  img.src = src;
+  mainDisplay.insertBefore(img, caption); // caption ke pehle
+} else if(type === "video"){
   const iframe = document.createElement("iframe");
-  iframe.src = src;
-  iframe.width = "100%";
-  iframe.height = "100%";
+  iframe.src = src + "?rel=0&autoplay=1";
   iframe.frameBorder = "0";
   iframe.allow = "autoplay; encrypted-media";
-  iframe.allowFullscreen = true;
-  mainDisplay.insertBefore(iframe, caption);
+  iframe.allowFullscreen = true;   
+iframe.style.position = "absolute";
+iframe.style.top = "0";
+iframe.style.left = "0";
+iframe.style.width = "100%";
+iframe.style.height = "100%";
+iframe.style.zIndex = "1"; // iframe peeche
+
+  mainDisplay.insertBefore(iframe, caption); // caption ke pehle
 }
+
+
 
 
     // Caption reset

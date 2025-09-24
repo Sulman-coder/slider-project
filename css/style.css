@@ -167,7 +167,6 @@ body {
 
 .arrow {
     position: absolute;
-    top: 50%;
     transform: translateY(-50%);
     width: 40px;
     height: 40px;
@@ -257,6 +256,54 @@ body {
 .thumb img:hover {
   transform: scale(1.05);
 }
+
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* arrows aur dots ke neeche */
+}
+
+.arrow, .nav-dots, .thumbnails {
+  z-index: 10; /* video ke upar bhi visible rahenge */
+  position: relative;
+}
+
+.main-display iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;        /* video neeche */
+}
+
+.arrow,
+.nav-dots,
+.thumbnails {
+  position: relative;
+  z-index: 10;       /* controls hamesha upar */
+}
+
+/* Arrows aur caption hamesha iframe ke upar dikhe */
+.arrow, .caption, .popunder, .close-btn {
+  position: absolute;
+  z-index: 10;
+}
+
+
+
+
+
+
 
 /* Bottom bar: adjust logo & button for professional look */
  .bottom-bar {
